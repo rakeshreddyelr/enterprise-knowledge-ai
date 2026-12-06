@@ -27,6 +27,18 @@ if config.config_file_name is not None:
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 
+import os
+from app.core.config import settings
+
+database_url = os.getenv(
+    "DIRECT_DATABASE_URL",
+    settings.DATABASE_URL
+)
+
+config.set_main_option(
+    "sqlalchemy.url",
+    database_url.replace("%", "%%")
+)
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
