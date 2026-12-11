@@ -8,10 +8,10 @@ import streamlit as st
 # CONFIGURATION
 # ==================================================
 
-API_URL = os.getenv(
+API_URL = st.secrets.get(
     "BACKEND_URL",
-    "http://127.0.0.1:8000"
-)
+    os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
+).rstrip("/")
 
 st.set_page_config(
     page_title="Knowledge AI",
